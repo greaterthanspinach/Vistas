@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vistas - Herdade do Zambujal | Boutique Nature Retreat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        retreat: {
+                            light: '#F9F8F4',
+                            sand: '#E5DCCF',
+                            green: '#7A8B76',
+                            dark: '#2A3325',
+                            text: '#4A4A4A'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F9F8F4;
+            color: #4A4A4A;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom date picker styling to remove default browser styles mostly */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            opacity: 0.6;
+            transition: 0.2s;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center text-white">
+        <div class="text-2xl font-serif font-semibold tracking-wider z-10">
+            VISTAS
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-widest z-10">
+            <a href="#about" class="hover:text-retreat-sand transition-colors" data-i18n="nav_about">The Retreat</a>
+            <a href="#gallery" class="hover:text-retreat-sand transition-colors" data-i18n="nav_gallery">Gallery</a>
+            <a href="#reviews" class="hover:text-retreat-sand transition-colors" data-i18n="nav_reviews">Reviews</a>
+            
+            <!-- Language Toggle -->
+            <button id="langToggle" class="flex items-center space-x-1 hover:text-retreat-sand transition-colors focus:outline-none">
+                <span id="currentLang" class="font-bold">EN</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+
+            <a href="#booking" class="bg-white/20 backdrop-blur-sm border border-white px-6 py-2 hover:bg-white hover:text-retreat-dark transition-all duration-300" data-i18n="nav_book">Book Now</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden z-10 focus:outline-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-retreat-dark z-40 flex flex-col items-center justify-center space-y-8 text-white text-xl uppercase tracking-widest opacity-0 pointer-events-none transition-opacity duration-300">
+        <a href="#about" class="mobile-link hover:text-retreat-sand" data-i18n="nav_about">The Retreat</a>
+        <a href="#gallery" class="mobile-link hover:text-retreat-sand" data-i18n="nav_gallery">Gallery</a>
+        <a href="#reviews" class="mobile-link hover:text-retreat-sand" data-i18n="nav_reviews">Reviews</a>
+        <button id="mobileLangToggle" class="hover:text-retreat-sand font-bold">PT / EN</button>
+        <a href="#booking" class="mobile-link mt-4 border border-white px-8 py-3" data-i18n="nav_book">Book Now</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen min-h-[600px] flex flex-col justify-center items-center text-center">
+        <!-- Background Image -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/590895242.jpg?k=f17c66f5efe7a509c5e1461c2c0f79c1ee6301dc147e14fbd2d9a6f3b8656c16&o=');"></div>
+        <div class="absolute inset-0 bg-black/30"></div> <!-- Dark Overlay -->
+
+        <div class="relative z-10 px-4 mt-20 fade-in">
+            <h1 class="text-5xl md:text-7xl font-serif text-white mb-6 drop-shadow-lg" data-i18n="hero_title">An Oasis of Tranquility</h1>
+            <p class="text-lg md:text-xl text-white/90 font-light max-w-2xl mx-auto drop-shadow-md" data-i18n="hero_subtitle">Discover our idyllic boutique lodge nestled in the scenic hills of Castro Verde.</p>
+        </div>
+    </header>
+
+    <!-- Booking Bar -->
+    <section id="booking" class="relative z-20 px-4 md:px-12 -mt-16 mb-20">
+        <div class="max-w-5xl mx-auto bg-white rounded-none shadow-2xl p-6 md:p-8 border-t-4 border-retreat-green">
+            <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+                <div class="flex flex-col">
+                    <label class="text-xs uppercase tracking-wider text-retreat-text mb-2 font-bold" data-i18n="checkin">Check-in</label>
+                    <input type="date" required class="border-b border-gray-300 py-2 focus:outline-none focus:border-retreat-green text-retreat-dark bg-transparent">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs uppercase tracking-wider text-retreat-text mb-2 font-bold" data-i18n="checkout">Check-out</label>
+                    <input type="date" required class="border-b border-gray-300 py-2 focus:outline-none focus:border-retreat-green text-retreat-dark bg-transparent">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs uppercase tracking-wider text-retreat-text mb-2 font-bold" data-i18n="guests">Guests</label>
+                    <select class="border-b border-gray-300 py-2 focus:outline-none focus:border-retreat-green text-retreat-dark bg-transparent appearance-none">
+                        <option value="1">1 <span data-i18n="adult">Adult</span></option>
+                        <option value="2" selected>2 <span data-i18n="adults">Adults</span></option>
+                        <option value="3">3 <span data-i18n="adults">Adults</span></option>
+                        <option value="4">4 <span data-i18n="adults">Adults</span></option>
+                    </select>
+                </div>
+                <button type="submit" class="bg-retreat-dark text-white py-3 px-6 hover:bg-retreat-green transition-colors duration-300 text-sm uppercase tracking-widest w-full">
+                    <span id="btnText" data-i18n="search_btn">Check Availability</span>
+                </button>
+            </form>
+            <!-- Custom Alert Box -->
+            <div id="bookingMessage" class="hidden mt-6 p-4 bg-retreat-sand/30 border border-retreat-green text-retreat-dark text-center font-serif text-lg">
+                <span data-i18n="booking_success">Dates are available! Redirecting to secure checkout...</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="fade-in">
+                <h4 class="text-retreat-green uppercase tracking-widest text-sm mb-4" data-i18n="rating_text">Rated 9.8 Exceptional by our guests</h4>
+                <h2 class="text-4xl md:text-5xl font-serif text-retreat-dark mb-6" data-i18n="about_title">Welcome to Vistas</h2>
+                <p class="text-lg leading-relaxed mb-8 font-light" data-i18n="about_text">
+                    Set in a beautiful natural environment, Vistas - Herdade do Zambujal offers elegant accommodations, an infinity pool, and panoramic 360-degree views over the open countryside. Perfect to relax, be still, and enjoy peace and silence.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="flex items-center space-x-3 text-sm tracking-wide">
+                        <svg class="w-5 h-5 text-retreat-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span data-i18n="amenity_wifi">Free High-Speed WiFi</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-sm tracking-wide">
+                        <svg class="w-5 h-5 text-retreat-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        <span data-i18n="amenity_pool">Infinity Pool</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-sm tracking-wide">
+                        <svg class="w-5 h-5 text-retreat-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span data-i18n="amenity_nature">Immersed in Nature</span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-sm tracking-wide">
+                        <svg class="w-5 h-5 text-retreat-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"></path></svg>
+                        <span data-i18n="amenity_food">Homemade Breakfast</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative fade-in">
+                <div class="absolute inset-0 bg-retreat-sand translate-x-4 translate-y-4 -z-10"></div>
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/213541800.jpg?k=262cfb0e09d1a4cedc1683c81e79c951d1758e7ee3101844c18a619979f75e41&o=" alt="House Reflection" class="w-full h-[500px] object-cover shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white px-4 md:px-0">
+        <div class="text-center mb-16 fade-in">
+            <h2 class="text-4xl font-serif text-retreat-dark mb-4" data-i18n="gallery_title">Glimpse the Experience</h2>
+            <div class="w-16 h-0.5 bg-retreat-green mx-auto"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2 w-full max-w-[1600px] mx-auto fade-in">
+            <div class="md:col-span-2 md:row-span-2">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/0a/2d/6b/caption.jpg?w=1000&h=-1&s=1" alt="Lounge Area" class="w-full h-[604px] object-cover hover:opacity-90 transition-opacity cursor-pointer">
+            </div>
+            <div class="md:col-span-1">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/213533297.jpg?k=58164faffeb5690d312ff0828a2b11f7bceb9d37a65a5d4b2dabf60c0fdd42b1&o=" alt="Bedroom" class="w-full h-[300px] object-cover hover:opacity-90 transition-opacity cursor-pointer">
+            </div>
+            <div class="md:col-span-1">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/0a/2d/6a/caption.jpg?w=1000&h=-1&s=1" alt="View" class="w-full h-[300px] object-cover hover:opacity-90 transition-opacity cursor-pointer">
+            </div>
+            <div class="md:col-span-2">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/213534288.jpg?k=64db63963b595142bf7fafa2c9b32a712f7512bf5cb6bd86cf74fd0a06a705d2&o=" alt="Bathroom" class="w-full h-[300px] object-cover hover:opacity-90 transition-opacity cursor-pointer">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 px-6 md:px-12 bg-retreat-light relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-serif text-retreat-dark mb-4" data-i18n="reviews_title">Guest Stories</h2>
+                <div class="w-16 h-0.5 bg-retreat-green mx-auto mb-6"></div>
+                <div class="flex justify-center space-x-1 text-retreat-green">
+                    <!-- 5 Stars -->
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 fade-in">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 border border-gray-100 shadow-sm relative">
+                    <div class="text-5xl text-retreat-sand font-serif absolute top-4 left-6 opacity-50">"</div>
+                    <p class="italic text-gray-600 mb-6 relative z-10 pt-4" data-i18n="review_1">A very beautiful boutique lodge, nestled on a hill with beautiful views. Excellent staff, above and beyond. Very good breakfasts, prepared for each guest personally.</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-retreat-dark rounded-full flex items-center justify-center text-white font-serif">M</div>
+                        <div>
+                            <p class="font-bold text-sm">Mike</p>
+                            <p class="text-xs text-gray-400">Hong Kong</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 border border-gray-100 shadow-sm relative mt-4 md:-mt-4">
+                    <div class="text-5xl text-retreat-sand font-serif absolute top-4 left-6 opacity-50">"</div>
+                    <p class="italic text-gray-600 mb-6 relative z-10 pt-4" data-i18n="review_2">It was an idyllic place. Beautiful views, a really smart room, calm and peace prevailed. Impressive architecture and setting, perfect to relax.</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-retreat-green rounded-full flex items-center justify-center text-white font-serif">J</div>
+                        <div>
+                            <p class="font-bold text-sm">Jorge</p>
+                            <p class="text-xs text-gray-400">Philippines</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 border border-gray-100 shadow-sm relative">
+                    <div class="text-5xl text-retreat-sand font-serif absolute top-4 left-6 opacity-50">"</div>
+                    <p class="italic text-gray-600 mb-6 relative z-10 pt-4" data-i18n="review_3">Everything about this place is exceptional! The owners and staff, the surroundings, the accommodation, the facilities and the food are above and beyond.</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-retreat-sand text-retreat-dark rounded-full flex items-center justify-center font-serif">S</div>
+                        <div>
+                            <p class="font-bold text-sm">Sarah</p>
+                            <p class="text-xs text-gray-400">United Kingdom</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-retreat-dark text-white/80 py-12 px-6 md:px-12 border-t border-retreat-green">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-6 md:mb-0">
+                <h3 class="text-2xl font-serif text-white tracking-widest mb-2">VISTAS</h3>
+                <p class="text-sm font-light" data-i18n="footer_address">N123-2, Herdade do Zambujal S. Pedro das Cabeças,<br>7780-251 Castro Verde, Portugal</p>
+            </div>
+            <div class="text-sm font-light">
+                <p>&copy; 2026 Vistas - Herdade do Zambujal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Translations Dictionary
+        const i18n = {
+            en: {
+                nav_about: "The Retreat",
+                nav_gallery: "Gallery",
+                nav_reviews: "Reviews",
+                nav_book: "Book Now",
+                hero_title: "An Oasis of Tranquility",
+                hero_subtitle: "Discover our idyllic boutique lodge nestled in the scenic hills of Castro Verde.",
+                checkin: "Check-in",
+                checkout: "Check-out",
+                guests: "Guests",
+                adults: "Adults",
+                search_btn: "Check Availability",
+                about_title: "Welcome to Vistas",
+                about_text: "Set in a beautiful natural environment, Vistas - Herdade do Zambujal offers elegant accommodations, an infinity pool, and panoramic 360-degree views over the open countryside. Perfect to relax, be still, and enjoy peace and silence.",
+                rating_text: "Rated 9.8 Exceptional by our guests",
+                amenity_pool: "Infinity Pool",
+                amenity_nature: "Immersed in Nature",
+                amenity_food: "Homemade Breakfast",
+                amenity_wifi: "Free High-Speed WiFi",
+                gallery_title: "Glimpse the Experience",
+                reviews_title: "Guest Stories",
+                review_1: "A very beautiful boutique lodge, nestled on a hill with beautiful views. Excellent staff, above and beyond. Very good breakfasts, prepared for each guest personally.",
+                review_2: "It was an idyllic place. Beautiful views, a really smart room, calm and peace prevailed. Impressive architecture and setting, perfect to relax.",
+                review_3: "Everything about this place is exceptional! The owners and staff, the surroundings, the accommodation, the facilities and the food are above and beyond.",
+                footer_address: "N123-2, Herdade do Zambujal S. Pedro das Cabeças,<br>7780-251 Castro Verde, Portugal",
+                booking_success: "Dates are available! Redirecting to secure checkout..."
+            },
+            pt: {
+                nav_about: "O Refúgio",
+                nav_gallery: "Galeria",
+                nav_reviews: "Avaliações",
+                nav_book: "Reservar",
+                hero_title: "Um Oásis de Tranquilidade",
+                hero_subtitle: "Descubra o nosso alojamento boutique idílico situado nas colinas pitorescas de Castro Verde.",
+                checkin: "Check-in",
+                checkout: "Check-out",
+                guests: "Hóspedes",
+                adults: "Adultos",
+                search_btn: "Ver Disponibilidade",
+                about_title: "Bem-vindo ao Vistas",
+                about_text: "Situado num belo ambiente natural, o Vistas - Herdade do Zambujal oferece acomodações elegantes, uma piscina infinita e vistas panorâmicas de 360 graus sobre o campo aberto. Perfeito para relaxar, acalmar a mente e desfrutar da paz e do silêncio.",
+                rating_text: "Classificado com 9.8 Excecional pelos nossos hóspedes",
+                amenity_pool: "Piscina Infinita",
+                amenity_nature: "Imerso na Natureza",
+                amenity_food: "Pequeno-almoço Caseiro",
+                amenity_wifi: "WiFi Gratuito de Alta Velocidade",
+                gallery_title: "Vislumbre a Experiência",
+                reviews_title: "Histórias dos Hóspedes",
+                review_1: "Um lodge boutique muito bonito, aninhado numa colina com vistas deslumbrantes. Staff excelente, sempre prestável. Pequenos-almoços muito bons, preparados pessoalmente para cada hóspede.",
+                review_2: "Foi um lugar idílico. Vistas lindas, um quarto muito elegante, prevaleceu a calma e a paz. Arquitetura e cenário impressionantes, perfeito para relaxar.",
+                review_3: "Tudo neste lugar é excecional! Os proprietários e o staff, o ambiente envolvente, as acomodações, as instalações e a comida superam as expectativas.",
+                footer_address: "N123-2, Herdade do Zambujal S. Pedro das Cabeças,<br>7780-251 Castro Verde, Portugal",
+                booking_success: "Datas disponíveis! A redirecionar para o pagamento seguro..."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.innerHTML = i18n[currentLang][key];
+                }
+            });
+            document.getElementById('currentLang').textContent = currentLang.toUpperCase();
+            document.documentElement.lang = currentLang;
+        }
+
+        // Toggle handlers
+        const toggleBtn = document.getElementById('langToggle');
+        const mobileToggleBtn = document.getElementById('mobileLangToggle');
+
+        function handleLangSwitch() {
+            currentLang = currentLang === 'en' ? 'pt' : 'en';
+            updateLanguage();
+        }
+
+        toggleBtn.addEventListener('click', handleLangSwitch);
+        mobileToggleBtn.addEventListener('click', handleLangSwitch);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white', 'text-retreat-dark', 'shadow-md');
+                nav.classList.remove('text-white', 'py-6');
+                nav.classList.add('py-4');
+                // Change CTA button style on scroll
+                const cta = nav.querySelector('a[href="#booking"]');
+                cta.classList.remove('bg-white/20', 'border-white', 'text-white');
+                cta.classList.add('bg-retreat-dark', 'text-white', 'border-retreat-dark');
+            } else {
+                nav.classList.remove('bg-white', 'text-retreat-dark', 'shadow-md', 'py-4');
+                nav.classList.add('text-white', 'py-6');
+                // Revert CTA
+                const cta = nav.querySelector('a[href="#booking"]');
+                cta.classList.add('bg-white/20', 'border-white');
+                cta.classList.remove('bg-retreat-dark', 'border-retreat-dark');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isClosed = mobileMenu.classList.contains('opacity-0');
+            if (isClosed) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMobileMenu));
+
+        // Booking Simulation Logic
+        const bookingForm = document.getElementById('bookingForm');
+        const bookingMessage = document.getElementById('bookingMessage');
+        const btnText = document.getElementById('btnText');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const originalText = btnText.innerHTML;
+            btnText.innerHTML = `<svg class="animate-spin h-5 w-5 mx-auto text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+            
+            // Simulate network request
+            setTimeout(() => {
+                bookingMessage.classList.remove('hidden');
+                bookingMessage.classList.add('animate-pulse');
+                btnText.innerHTML = originalText;
+                
+                // Hide message after a few seconds
+                setTimeout(() => {
+                    bookingMessage.classList.add('hidden');
+                    bookingMessage.classList.remove('animate-pulse');
+                }, 4000);
+            }, 1500);
+        });
+
+        // Fade in animation observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Set initial dates for checkin/checkout inputs
+        const today = new Date().toISOString().split('T')[0];
+        const tomorrow = new Date(new Date().getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        if(dateInputs.length >= 2) {
+            dateInputs[0].min = today;
+            dateInputs[0].value = today;
+            dateInputs[1].min = tomorrow;
+            dateInputs[1].value = tomorrow;
+        }
+
+    </script>
+</body>
+</html>
